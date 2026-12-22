@@ -185,7 +185,7 @@ async function showMessage(message) {
       alert("Registration সফল! আপনার Email চেক করুন।");
     }
   } catch (error) {
-    alert("সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।");
+    alert("সমস্যা: " + error.message);
   }
 }
 </script>
