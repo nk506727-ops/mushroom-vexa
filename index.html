@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MUSHROOM VEXA</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f8f3;
+      color: #183b27;
+    }
+    header {
+      background: #123d29;
+      color: white;
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 27px; }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 18px;
+    }
+    .hero {
+      text-align: center;
+      padding: 75px 20px;
+      background: #e1efdf;
+    }
+    .hero h2 { font-size: 38px; margin: 0 0 15px; }
+    .hero p { font-size: 18px; }
+    .hero button {
+      background: #17663c;
+      color: white;
+      border: 0;
+      padding: 14px 28px;
+      border-radius: 7px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .section { padding: 40px 7%; }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+      gap: 20px;
+    }
+    .product {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 2px 10px #00000010;
+    }
+    .product .emoji { font-size: 48px; }
+    footer {
+      background: #123d29;
+      color: white;
+      text-align: center;
+      padding: 25px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🍄 MUSHROOM VEXA</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Grow • Connect • Trade</h2>
+    <p>Your Mushroom & Cultivation Marketplace</p>
+    <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+      Explore Marketplace
+    </button>
+  </section>
+
+  <section class="section" id="products">
+    <h2>Our Marketplace Categories</h2>
+    <div class="products">
+      <div class="product">
+        <div class="emoji">🍄</div>
+        <h3>Fresh Mushrooms</h3>
+        <p>Oyster, King Oyster & Enoki</p>
+      </div>
+      <div class="product">
+        <div class="emoji">🌾</div>
+        <h3>Spawn & Seeds</h3>
+        <p>Grain Spawn & Ready Spawn</p>
+      </div>
+      <div class="product">
+        <div class="emoji">🧰</div>
+        <h3>Cultivation Supplies</h3>
+        <p>Bags, Rings & Substrate</p>
+      </div>
+      <div class="product">
+        <div class="emoji">⚙️</div>
+        <h3>Machinery & Equipment</h3>
+        <p>Autoclave, Steamer & Lab Tools</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <h2>About MUSHROOM VEXA</h2>
+    <p>A dedicated marketplace connecting mushroom growers, suppliers, wholesalers and buyers.</p>
+  </section>
+
+  <footer>
+    <p>MUSHROOM VEXA | Buy • Sell • Wholesale • Grow</p>
+  </footer>
+</body>
+</html>
