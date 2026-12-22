@@ -2,122 +2,133 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MUSHROOM VEXA</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f8f3;
-      color: #183b27;
-    }
-    header {
-      background: #123d29;
-      color: white;
-      padding: 22px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    header h1 { margin: 0; font-size: 27px; }
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 18px;
-    }
-    .hero {
-      text-align: center;
-      padding: 75px 20px;
-      background: #e1efdf;
-    }
-    .hero h2 { font-size: 38px; margin: 0 0 15px; }
-    .hero p { font-size: 18px; }
-    .hero button {
-      background: #17663c;
-      color: white;
-      border: 0;
-      padding: 14px 28px;
-      border-radius: 7px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-    .section { padding: 40px 7%; }
-    .products {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
-      gap: 20px;
-    }
-    .product {
-      background: white;
-      padding: 24px;
-      border-radius: 12px;
-      text-align: center;
-      box-shadow: 0 2px 10px #00000010;
-    }
-    .product .emoji { font-size: 48px; }
-    footer {
-      background: #123d29;
-      color: white;
-      text-align: center;
-      padding: 25px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUSHROOM VEXA | Marketplace</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f8f5;color:#183b27}
+header{background:#103d29;color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:25px;font-weight:bold}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+button{cursor:pointer;border:0;border-radius:7px;padding:11px 17px;font-weight:bold}
+.lang{background:white;color:#16482e}
+.hero{text-align:center;padding:65px 18px;background:linear-gradient(135deg,#e0f1df,#f7f8e9)}
+.hero h1{font-size:38px;margin:0 0 14px}
+.hero p{font-size:18px;color:#42634c}
+.search{display:flex;max-width:570px;margin:25px auto;gap:8px}
+.search input{flex:1;min-width:0;padding:14px;border:1px solid #cbd8cc;border-radius:8px;font-size:15px}
+.green{background:#17683e;color:white}
+.section{padding:35px 6%}
+.section h2{text-align:center;margin-bottom:25px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.card{background:white;padding:23px 15px;border-radius:12px;text-align:center;box-shadow:0 3px 12px #0000000d}
+.emoji{font-size:45px}
+.card h3{margin:12px 0 7px}
+.card p{font-size:14px;color:#66776b}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
+.actions button{padding:14px 22px}
+.info{background:#e8f1e8;text-align:center;padding:35px 15px;margin-top:20px}
+footer{background:#103d29;color:white;text-align:center;padding:25px;font-size:14px}
+@media(max-width:600px){.hero h1{font-size:29px}header{justify-content:center}nav{justify-content:center}}
+</style>
 </head>
 <body>
-  <header>
-    <h1>🍄 MUSHROOM VEXA</h1>
-    <nav>
-      <a href="#">Home</a>
-      <a href="#products">Products</a>
-      <a href="#about">About</a>
-    </nav>
-  </header>
 
-  <section class="hero">
-    <h2>Grow • Connect • Trade</h2>
-    <p>Your Mushroom & Cultivation Marketplace</p>
-    <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
-      Explore Marketplace
-    </button>
-  </section>
+<header>
+<div class="logo">🍄 MUSHROOM VEXA</div>
+<nav>
+<a href="#home" data-en="Home" data-bn="হোম">Home</a>
+<a href="#categories" data-en="Categories" data-bn="ক্যাটাগরি">Categories</a>
+<a href="#about" data-en="About" data-bn="আমাদের সম্পর্কে">About</a>
+<button class="lang" onclick="toggleLanguage()">বাংলা</button>
+</nav>
+</header>
 
-  <section class="section" id="products">
-    <h2>Our Marketplace Categories</h2>
-    <div class="products">
-      <div class="product">
-        <div class="emoji">🍄</div>
-        <h3>Fresh Mushrooms</h3>
-        <p>Oyster, King Oyster & Enoki</p>
-      </div>
-      <div class="product">
-        <div class="emoji">🌾</div>
-        <h3>Spawn & Seeds</h3>
-        <p>Grain Spawn & Ready Spawn</p>
-      </div>
-      <div class="product">
-        <div class="emoji">🧰</div>
-        <h3>Cultivation Supplies</h3>
-        <p>Bags, Rings & Substrate</p>
-      </div>
-      <div class="product">
-        <div class="emoji">⚙️</div>
-        <h3>Machinery & Equipment</h3>
-        <p>Autoclave, Steamer & Lab Tools</p>
-      </div>
-    </div>
-  </section>
+<section class="hero" id="home">
+<h1 data-en="Grow • Connect • Trade" data-bn="চাষ • সংযোগ • বাণিজ্য">Grow • Connect • Trade</h1>
+<p data-en="Bangladesh's Mushroom & Cultivation Marketplace" data-bn="মাশরুম ও মাশরুম চাষের আধুনিক মার্কেটপ্লেস">Bangladesh's Mushroom & Cultivation Marketplace</p>
 
-  <section class="section" id="about">
-    <h2>About MUSHROOM VEXA</h2>
-    <p>A dedicated marketplace connecting mushroom growers, suppliers, wholesalers and buyers.</p>
-  </section>
+<div class="search">
+<input id="searchBox" placeholder="Search mushrooms, spawn, equipment..." data-en-placeholder="Search mushrooms, spawn, equipment..." data-bn-placeholder="মাশরুম, স্পন ও যন্ত্রপাতি খুঁজুন...">
+<button class="green" onclick="searchProducts()" data-en="Search" data-bn="খুঁজুন">Search</button>
+</div>
 
-  <footer>
-    <p>MUSHROOM VEXA | Buy • Sell • Wholesale • Grow</p>
-  </footer>
+<div class="actions">
+<button class="green" onclick="showMessage('Buyer account registration coming soon!')" data-en="Buyer Account" data-bn="ক্রেতা অ্যাকাউন্ট">Buyer Account</button>
+<button style="background:#e3a83c;color:#172c1d" onclick="showMessage('Seller registration coming soon!')" data-en="Become a Seller" data-bn="বিক্রেতা হন">Become a Seller</button>
+</div>
+</section>
+
+<section class="section" id="categories">
+<h2 data-en="Explore Our Marketplace" data-bn="আমাদের মার্কেটপ্লেস ঘুরে দেখুন">Explore Our Marketplace</h2>
+<div class="grid">
+<div class="card">
+<div class="emoji">🍄</div>
+<h3 data-en="Fresh Mushrooms" data-bn="তাজা মাশরুম">Fresh Mushrooms</h3>
+<p>Oyster • King Oyster • Enoki</p>
+</div>
+<div class="card">
+<div class="emoji">🌾</div>
+<h3 data-en="Spawn & Seeds" data-bn="স্পন ও বীজ">Spawn & Seeds</h3>
+<p>Grain Spawn • Ready Spawn</p>
+</div>
+<div class="card">
+<div class="emoji">🧰</div>
+<h3 data-en="Cultivation Supplies" data-bn="চাষের উপকরণ">Cultivation Supplies</h3>
+<p>Bags • Rings • Substrate</p>
+</div>
+<div class="card">
+<div class="emoji">⚙️</div>
+<h3 data-en="Machinery & Equipment" data-bn="যন্ত্রপাতি ও সরঞ্জাম">Machinery & Equipment</h3>
+<p>Autoclave • Steamer • Sealer</p>
+</div>
+<div class="card">
+<div class="emoji">🔬</div>
+<h3 data-en="Laboratory Equipment" data-bn="ল্যাবরেটরি সরঞ্জাম">Laboratory Equipment</h3>
+<p>Laminar Flow • Incubator</p>
+</div>
+<div class="card">
+<div class="emoji">🌡️</div>
+<h3 data-en="Farm Setup & Climate Control" data-bn="ফার্ম সেটআপ ও পরিবেশ নিয়ন্ত্রণ">Farm Setup & Climate Control</h3>
+<p>Racks • Humidifier • Sensors</p>
+</div>
+</div>
+</section>
+
+<section class="info" id="about">
+<h2 data-en="Retail & Wholesale Marketplace" data-bn="খুচরা ও পাইকারি মার্কেটপ্লেস">Retail & Wholesale Marketplace</h2>
+<p data-en="Connect with mushroom growers, suppliers, wholesalers and buyers." data-bn="মাশরুম চাষি, সরবরাহকারী, পাইকার ও ক্রেতাদের সঙ্গে যুক্ত হোন।">Connect with mushroom growers, suppliers, wholesalers and buyers.</p>
+</section>
+
+<footer>
+<h3>🍄 MUSHROOM VEXA</h3>
+<p>Grow • Connect • Trade</p>
+<p>© 2026 MUSHROOM VEXA. All rights reserved.</p>
+</footer>
+
+<script>
+let currentLanguage="en";
+function toggleLanguage(){
+ currentLanguage=currentLanguage==="en"?"bn":"en";
+ document.querySelectorAll("[data-en]").forEach(el=>{
+ el.textContent=el.dataset[currentLanguage];
+ });
+ const input=document.getElementById("searchBox");
+ input.placeholder=input.dataset[currentLanguage+"Placeholder"];
+ document.querySelector(".lang").textContent=currentLanguage==="en"?"বাংলা":"English";
+ document.documentElement.lang=currentLanguage;
+}
+function searchProducts(){
+ const q=document.getElementById("searchBox").value.toLowerCase();
+ const cards=document.querySelectorAll(".card");
+ cards.forEach(card=>{
+ card.style.display=card.textContent.toLowerCase().includes(q)?"block":"none";
+ });
+ document.getElementById("categories").scrollIntoView({behavior:"smooth"});
+}
+function showMessage(message){alert(message);}
+</script>
 </body>
 </html>
