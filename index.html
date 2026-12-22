@@ -128,7 +128,66 @@ function searchProducts(){
  });
  document.getElementById("categories").scrollIntoView({behavior:"smooth"});
 }
-function showMessage(message){alert(message);}
+function showMessage(message){alert(message);} 
+ 
+const SUPABASE_URL = "https://hbnrbguoiduzthgrswlx.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Zp95yXpRCoxT8Q7It7p74g__uCNSuNq";
+
+let supabaseClient;
+
+async function showMessage(message) {
+  try {
+    if (!window.supabase) {
+      await new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+    }
+
+    supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    const role = message.toLowerCase().includes("seller")
+      ? "seller"
+      : "buyer";
+
+    const name = prompt("আপনার নাম লিখুন:");
+    if (!name) return;
+
+    const email = prompt("আপনার Email লিখুন:");
+    if (!email) return;
+
+    const password = prompt("কমপক্ষে ৬ অক্ষরের Password দিন:");
+    if (!password || password.length < 6) {
+      alert("সঠিক Password দিন।");
+      return;
+    }
+
+    const { error } = await supabaseClient.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: name,
+          account_type: role
+        }
+      }
+    });
+
+    if (error) {
+      alert(error.message);
+    } else {
+      alert("Registration সফল! আপনার Email চেক করুন।");
+    }
+  } catch (error) {
+    alert("সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।");
+  }
+}
 </script>
 </body>
 </html>
