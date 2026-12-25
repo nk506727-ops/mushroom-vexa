@@ -161,14 +161,17 @@ async function showMessage(message) {
 const phone = prompt("আপনার মোবাইল নম্বর লিখুন:");
 if (!phone) return;
 
-    const password = prompt("কমপক্ষে ৬ অক্ষরের Password দিন:");
-    if (!password || password.length < 6) {
-      alert("সঠিক Password দিন।");
-      return;
-    }
+    const email = prompt("আপনার Email লিখুন:");
+if (!email) return;
+
+const password = prompt("কমপক্ষে ৬ অক্ষরের Password দিন:");
+if (!password || password.length < 6) {
+  alert("সঠিক Password দিন।");
+  return;
+}
 
     const { error } = await supabaseClient.auth.signUp({
-      
+      Email,
       password,
       options: {
         data: {
