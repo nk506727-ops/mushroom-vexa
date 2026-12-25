@@ -158,7 +158,8 @@ async function showMessage(message) {
 
     const name = prompt("আপনার নাম লিখুন:");
     if (!name) return;
-
+const phone = prompt("আপনার মোবাইল নম্বর লিখুন:");
+if (!phone) return;
     const email = prompt("আপনার Email লিখুন:");
     if (!email) return;
 
@@ -174,6 +175,7 @@ async function showMessage(message) {
       options: {
         data: {
           full_name: name,
+         phone: phone,
           account_type: role
         }
       }
